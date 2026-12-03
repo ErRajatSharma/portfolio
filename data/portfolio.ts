@@ -174,7 +174,7 @@ export const skills = [
   { group: "Backend", tone: "", items: ["Node.js", "NestJS", "Express.js", "PHP", "Laravel", "CodeIgniter", "CakePHP", "Vtiger CRM"] },
   { group: "DevOps & AWS", tone: "ops", items: ["EC2", "S3", "IAM", "CloudWatch", "SNS", "SQS", "Lambda", "RDS", "Route 53", "Linux", "Nginx", "Docker", "CI/CD", "Git / GitHub"] },
   { group: "Data", tone: "", items: ["MongoDB", "MySQL", "Redis", "MS SQL Server"] },
-  { group: "APIs & Integrations", tone: "", items: ["REST APIs", "Stripe", "Square", "Zoom API", "ZOHO"] },
+  { group: "APIs & Integrations", tone: "", items: ["REST APIs", "OSRM", "Google Distance Matrix", "Google Maps", "EMR APIs (Alleva)", "F&B POS & delivery APIs", "Stripe", "Square", "Zoom API", "ZOHO"] },
   { group: "Practice", tone: "", items: ["System design", "Query tuning", "Code review", "Agile", "Team leadership"] },
   { group: "Also worked with", tone: "muted", items: ["jQuery", "C/C++"] },
 ];
