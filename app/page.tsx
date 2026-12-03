@@ -114,7 +114,7 @@ export default function Home() {
                 See my work →
               </a>
               {profile.resumeUrl && (
-                <a href={profile.resumeUrl} className="rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-white transition hover:bg-white/5">
+                <a href={profile.resumeUrl} target="_blank" rel="noreferrer" className="rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-white transition hover:bg-white/5">
                   Download résumé
                 </a>
               )}
@@ -392,6 +392,9 @@ export default function Home() {
                 {profile.links.map((l) => (
                   <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="hover:text-white">{l.label} ↗</a>
                 ))}
+                {profile.resumeUrl && (
+                  <a href={profile.resumeUrl} target="_blank" rel="noreferrer" className="hover:text-white">Résumé ↓</a>
+                )}
               </div>
             </div>
           </Reveal>
