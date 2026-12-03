@@ -1,10 +1,11 @@
 import Reveal from "./Reveal";
+import RoleTyper from "./RoleTyper";
 import {
-  about, education, experience, kitchen, principles, profile,
+  about, ai, education, experience, kitchen, principles, profile, projects,
   recommendations, skills, stats, wins, writing,
 } from "@/data/portfolio";
 
-const nav = ["work", "experience", "stack", "writing", "contact"];
+const nav = ["ai", "work", "experience", "projects", "writing", "contact"];
 
 function Eyebrow({ n, children }: { n: string; children: React.ReactNode }) {
   return (
@@ -44,7 +45,9 @@ function Terminal() {
           <div className="bar-shrink h-full rounded bg-gradient-to-r from-red-500 via-amber-400 to-emerald-400" />
         </div>
         <p className="term-line text-emerald-400" style={{ animationDelay: "4.2s" }}>  after    ≈ 0 ms  ✓ zones redesigned</p>
-        <p className="term-line text-zinc-500" style={{ animationDelay: "4.8s" }}>
+        <p className="term-line pt-2 text-zinc-500" style={{ animationDelay: "4.8s" }}>$ search --semantic &quot;something spicy &amp; cheesy&quot;</p>
+        <p className="term-line text-sky-300" style={{ animationDelay: "5.4s" }}>  ✦ embed → vector match → &quot;Peri Peri Cheese Pizza&quot;</p>
+        <p className="term-line text-zinc-500" style={{ animationDelay: "6s" }}>
           $ <span className="cursor inline-block h-4 w-2 translate-y-0.5 bg-amber-400" />
         </p>
       </div>
@@ -67,7 +70,9 @@ export default function Home() {
           </a>
           <ul className="hidden gap-7 text-sm text-zinc-400 md:flex">
             {nav.map((n) => (
-              <li key={n}><a href={`#${n}`} className="capitalize transition hover:text-white">{n}</a></li>
+              <li key={n}>
+                <a href={`#${n}`} className={`transition hover:text-white ${n === "ai" ? "uppercase text-sky-300" : "capitalize"}`}>{n}</a>
+              </li>
             ))}
           </ul>
           <a href="#contact" className="rounded-full bg-white px-4 py-1.5 text-sm font-medium text-zinc-900 transition hover:bg-amber-300">
@@ -87,15 +92,25 @@ export default function Home() {
               </span>
               {profile.status}
             </div>
-            <p className="mb-3 font-mono text-sm text-zinc-500">
-              {profile.name} · {profile.role} @ {profile.company}
-            </p>
-            <h1 className="text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl">
-              I build backends that hold up on <span className="text-gradient">Friday night.</span>
+            <h1 className="text-5xl font-bold leading-[1.05] tracking-tight text-white sm:text-7xl">
+              {profile.name}
             </h1>
+            <p className="mt-4 min-h-[2.5rem] text-2xl font-semibold sm:text-4xl">
+              <RoleTyper roles={profile.roles} />
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {["Backend Lead @ uEngage", "AI / LLM Engineer", "7+ years"].map((b, i) => (
+                <span key={b} className={`rounded-full border px-3 py-1 text-xs font-medium ${i === 1 ? "border-sky-400/40 bg-sky-400/10 text-sky-300" : "border-white/15 text-zinc-300"}`}>
+                  {b}
+                </span>
+              ))}
+            </div>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-zinc-400">{profile.intro}</p>
+            <p className="mt-3 font-mono text-sm text-zinc-500">
+              I build backends that hold up on <span className="text-amber-400">Friday night.</span>
+            </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#work" className="rounded-full bg-amber-400 px-6 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-amber-300">
+              <a href="#ai" className="rounded-full bg-amber-400 px-6 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-amber-300">
                 See my work →
               </a>
               {profile.resumeUrl && (
@@ -123,10 +138,45 @@ export default function Home() {
           ))}
         </section>
 
+        {/* AI */}
+        <section id="ai" className="scroll-mt-24 py-24">
+          <Reveal className="relative overflow-hidden rounded-3xl border border-sky-400/20 bg-gradient-to-br from-sky-500/10 via-indigo-500/5 to-transparent p-8 sm:p-12">
+            <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-sky-400/20 blur-3xl" />
+            <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-sky-300">
+              <span className="text-zinc-600">01 /</span> AI Engineering
+            </p>
+            <h2 className="max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-5xl">{ai.title}</h2>
+            <p className="mt-5 max-w-2xl text-lg text-zinc-400">{ai.intro}</p>
+
+            <div className="mt-10 flex flex-wrap items-center gap-2 font-mono text-xs sm:text-sm">
+              {ai.pipeline.map((step, i) => (
+                <span key={step} className="flex items-center gap-2">
+                  <span className={`rounded-lg border px-3 py-2 ${step === "LLM" ? "border-sky-400/60 bg-sky-400/15 text-sky-200" : "border-white/10 bg-[#07090c]/70 text-zinc-300"}`}>
+                    {step}
+                  </span>
+                  {i < ai.pipeline.length - 1 && <span className="text-sky-400/60">→</span>}
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {ai.capabilities.map((c, i) => (
+                <Reveal key={c.title} delay={i * 70}>
+                  <div className="h-full rounded-2xl border border-white/10 bg-[#07090c]/60 p-5 transition hover:-translate-y-1 hover:border-sky-400/40">
+                    <span className="text-2xl">{c.icon}</span>
+                    <h3 className="mt-3 font-semibold text-white">{c.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-zinc-400">{c.body}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </Reveal>
+        </section>
+
         {/* About */}
-        <section className="grid gap-10 py-24 lg:grid-cols-[1fr_1.4fr]">
+        <section className="grid gap-10 py-12 lg:grid-cols-[1fr_1.4fr]">
           <Reveal>
-            <Eyebrow n="01">About</Eyebrow>
+            <Eyebrow n="02">About</Eyebrow>
             <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Where a slow query becomes a cold pizza.
             </h2>
@@ -145,18 +195,14 @@ export default function Home() {
         </section>
 
         {/* Wins */}
-        <section id="work" className="scroll-mt-24 py-12">
+        <section id="work" className="scroll-mt-24 py-24">
           <Reveal>
-            <Eyebrow n="02">Selected work</Eyebrow>
+            <Eyebrow n="03">Selected work</Eyebrow>
             <h2 className="mb-10 text-3xl font-bold tracking-tight text-white sm:text-4xl">Things I&apos;m proud of shipping</h2>
           </Reveal>
           <div className="grid gap-4 md:grid-cols-6">
             {wins.map((w, i) => (
-              <Reveal
-                key={w.title}
-                delay={i * 80}
-                className={i < 2 ? "md:col-span-3" : "md:col-span-2"}
-              >
+              <Reveal key={w.title} delay={i * 80} className={i < 2 ? "md:col-span-3" : "md:col-span-2"}>
                 <article className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent p-6 transition hover:-translate-y-1 hover:border-amber-400/40">
                   <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-amber-400/0 blur-2xl transition group-hover:bg-amber-400/20" />
                   <p className="font-mono text-xs text-zinc-600">0{i + 1}</p>
@@ -170,9 +216,9 @@ export default function Home() {
         </section>
 
         {/* Kitchen */}
-        <section className="py-24">
+        <section className="py-12">
           <Reveal className="relative overflow-hidden rounded-3xl border border-amber-500/20 bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-transparent p-8 sm:p-12">
-            <Eyebrow n="03">How I think</Eyebrow>
+            <Eyebrow n="04">How I think</Eyebrow>
             <h2 className="max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-4xl">
               The best system design lesson is a restaurant kitchen on a Friday night.
             </h2>
@@ -194,9 +240,9 @@ export default function Home() {
         </section>
 
         {/* Experience */}
-        <section id="experience" className="scroll-mt-24 py-12">
+        <section id="experience" className="scroll-mt-24 py-24">
           <Reveal>
-            <Eyebrow n="04">Experience</Eyebrow>
+            <Eyebrow n="05">Experience</Eyebrow>
             <h2 className="mb-12 text-3xl font-bold tracking-tight text-white sm:text-4xl">7 years, junior dev to team lead</h2>
           </Reveal>
           <ol className="relative border-l border-white/10 pl-8">
@@ -223,6 +269,27 @@ export default function Home() {
             </Reveal>
           </ol>
         </section>
+
+        {/* Projects */}
+        <section id="projects" className="scroll-mt-24 py-12">
+          <Reveal>
+            <Eyebrow n="06">Projects</Eyebrow>
+            <h2 className="mb-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">20+ products, many industries</h2>
+            <p className="mb-10 text-zinc-500">Healthcare, commerce, education, HR, hospitality — a few I built end to end.</p>
+          </Reveal>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {projects.map((p, i) => (
+              <Reveal key={p.title} delay={(i % 3) * 70}>
+                <article className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition hover:-translate-y-1 hover:border-emerald-400/40">
+                  <p className="font-mono text-xs font-semibold text-emerald-400">{p.metric}</p>
+                  <h3 className="mt-2 font-semibold text-white">{p.title}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-400">{p.body}</p>
+                  <div className="mt-4 flex flex-wrap gap-2">{p.tags.map((t) => <Tag key={t}>{t}</Tag>)}</div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </section>
       </main>
 
       {/* Marquee */}
@@ -238,13 +305,13 @@ export default function Home() {
         {/* Stack */}
         <section id="stack" className="scroll-mt-24 py-12">
           <Reveal>
-            <Eyebrow n="05">Stack</Eyebrow>
+            <Eyebrow n="07">Stack</Eyebrow>
             <h2 className="mb-10 text-3xl font-bold tracking-tight text-white sm:text-4xl">Tools I reach for</h2>
           </Reveal>
           <div className="divide-y divide-white/5 rounded-2xl border border-white/10">
             {skills.map((s, i) => (
               <Reveal key={s.group} delay={i * 50} className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center">
-                <span className={`w-36 shrink-0 font-mono text-sm ${s.group.startsWith("AI") ? "text-emerald-400" : "text-zinc-500"}`}>
+                <span className={`w-36 shrink-0 font-mono text-sm ${s.group.startsWith("AI") ? "text-sky-300" : "text-zinc-500"}`}>
                   {s.group}
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -260,7 +327,7 @@ export default function Home() {
         {/* Writing */}
         <section id="writing" className="scroll-mt-24 py-24">
           <Reveal>
-            <Eyebrow n="06">Writing</Eyebrow>
+            <Eyebrow n="08">Writing</Eyebrow>
             <h2 className="mb-10 text-3xl font-bold tracking-tight text-white sm:text-4xl">Notes from the backend</h2>
           </Reveal>
           <div className="grid gap-4 md:grid-cols-3">
@@ -296,14 +363,14 @@ export default function Home() {
           <Reveal className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-zinc-900 to-[#07090c] p-10 text-center sm:p-16">
             <div className="pointer-events-none absolute inset-0 glow opacity-70" />
             <div className="relative">
-              <Eyebrow n="07">Contact</Eyebrow>
+              <Eyebrow n="09">Contact</Eyebrow>
               <h2 className="mx-auto max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-5xl">
                 Building something that has to work on <span className="text-gradient">Friday night?</span>
               </h2>
               <p className="mx-auto mt-5 max-w-lg text-zinc-400">
-                Always happy to connect with engineers, founders and tech leaders.
+                Backend, system design or bringing LLMs into a real product — always happy to talk with engineers, founders and tech leaders.
               </p>
-              <a href={`mailto:${profile.email}`} className="mt-8 inline-block rounded-full bg-amber-400 px-8 py-3.5 font-semibold text-zinc-950 transition hover:scale-105 hover:bg-amber-300">
+              <a href={`mailto:${profile.email}`} className="mt-8 inline-block break-all rounded-full bg-amber-400 px-8 py-3.5 font-semibold text-zinc-950 transition hover:scale-105 hover:bg-amber-300">
                 {profile.email}
               </a>
               <div className="mt-6 flex justify-center gap-6 text-sm text-zinc-500">
@@ -317,7 +384,7 @@ export default function Home() {
       </main>
 
       <footer className="border-t border-white/5 py-8 text-center font-mono text-xs text-zinc-600">
-        © {new Date().getFullYear()} {profile.name} · {profile.location} · built with Next.js, deployed on Vercel
+        © {new Date().getFullYear()} {profile.name} · {profile.location} · English · Hindi · Punjabi
       </footer>
     </div>
   );

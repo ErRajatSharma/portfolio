@@ -6,9 +6,9 @@ export const profile = {
   company: "uEngage",
   location: "Karnal, Haryana · India",
   status: "Open to opportunities",
-  headline: "I build backends that hold up on Friday night.",
+  roles: ["Backend Team Lead", "AI & LLM Engineer", "System Designer", "API Architect"],
   intro:
-    "7+ years turning PHP, Node.js and SQL into ordering, payments and delivery systems that real customers depend on — now bringing LLMs into those products, and leading the team that keeps it all fast.",
+    "7+ years building ordering, payments, delivery and healthcare systems in PHP, Node.js and SQL — and now wiring LLMs, embeddings and prompt pipelines into the same production backends. I lead the team that keeps it all fast.",
   email: "rajatsharma012345@gmail.com",
   resumeUrl: "", // e.g. "/resume.pdf" (file public/ folder mein daalo)
   links: [
@@ -20,15 +20,49 @@ export const profile = {
 export const stats = [
   { value: "7+", label: "years shipping backends" },
   { value: "1.75s → ~0", label: "serviceability API latency" },
-  { value: "4", label: "teams, junior dev to lead" },
-  { value: "1,600+", label: "engineers follow my writing" },
+  { value: "100+", label: "hospitals on products I built" },
+  { value: "20+", label: "products & platforms shipped" },
 ];
 
 export const about = [
   "I lead the backend team at uEngage, the platform behind direct online ordering and delivery for restaurant brands across India. In this space, backend issues show up fast: if checkout slows down or a delivery ETA is wrong, a customer notices within seconds.",
-  "I've grown from building PHP/Laravel apps to owning the architecture of ordering, payments and delivery systems — with stops in hospital management, file storage and gamified apps along the way.",
-  "Lately I work as an AI engineer too: prompt engineering, embeddings and integrating LLMs into real backends — with the same rule as any other code: never ship what you can't explain.",
+  "Before that I built hospital-management products serving 100+ hospitals, file storage, video-calling, gamified and CRM platforms — 20+ products across healthcare, commerce and education.",
+  "Today I also work as an AI engineer: prompt engineering, embeddings and integrating LLMs into real backends — with the same rule as any other code: never ship what you can't explain.",
 ];
+
+export const ai = {
+  title: "LLMs, built like backend code.",
+  intro:
+    "Most AI demos break on real data. I treat models like any other dependency: typed inputs, measured outputs, fallbacks, and a backend that still works when the model doesn't.",
+  pipeline: ["Your data", "Embeddings", "Vector search", "Prompt", "LLM", "Guardrails", "API"],
+  capabilities: [
+    {
+      icon: "✍️",
+      title: "Prompt engineering",
+      body: "Structured prompts, few-shot examples and output schemas that give the same answer on the 1,000th call as the first.",
+    },
+    {
+      icon: "🧭",
+      title: "Embeddings & semantic search",
+      body: "Turning menus, documents and records into vectors so users find what they mean, not just what they typed.",
+    },
+    {
+      icon: "🔌",
+      title: "LLMs in production APIs",
+      body: "Integrating LLM models into existing PHP / Node.js services — with timeouts, caching, cost control and fallbacks.",
+    },
+    {
+      icon: "⏱️",
+      title: "Learning from data",
+      body: "Built a kitchen-prep-time engine that learns per-item prep times from order history to drive live delivery ETAs.",
+    },
+    {
+      icon: "🤖",
+      title: "AI-assisted engineering",
+      body: "Using AI daily for code, reviews and debugging — with a hard rule: never ship a line you can't explain.",
+    },
+  ],
+};
 
 export const wins = [
   {
@@ -80,8 +114,9 @@ export const experience = [
     period: "Jan 2026 — Present",
     place: "Chandigarh",
     points: [
-      "Lead the backend team building uEngage's direct-ordering platform for restaurants",
-      "Own backend architecture, API design and code reviews across core services",
+      "Lead the backend team building uEngage's direct-ordering platform for restaurant brands across India",
+      "Own backend architecture, API design and code reviews across ordering, payments and delivery",
+      "Built guaranteed delivery, live order tracking and a learned kitchen-prep-time ETA engine",
       "Drive sprint planning and technical decisions, balancing speed with reliability",
     ],
   },
@@ -91,8 +126,10 @@ export const experience = [
     period: "Jan 2025 — Nov 2025",
     place: "Noida",
     points: [
-      "Built and maintained backend features and APIs in PHP, with React on the frontend",
-      "Improved performance and code quality across core modules",
+      "Built features across 3 hospital-management products (CakePHP, Laravel, Vtiger CRM) used by 100+ hospitals",
+      "Integrated Alleva, Godenzia and Zoom API to automate lead-to-discharge workflows",
+      "Built REST APIs for internal and client modules with 99.9% uptime",
+      "Reworked insurance & billing modules, cutting claim processing time by 28%",
     ],
   },
   {
@@ -101,8 +138,9 @@ export const experience = [
     period: "Nov 2020 — Dec 2024",
     place: "Chandigarh",
     points: [
-      "Built hospital management and file storage products in PHP, C/C++ and MySQL",
-      "Grew from developer to senior; mentored juniors and worked directly with clients",
+      "Shipped 15+ client products: file storage, video calling, gamified, HR, booking and CMS platforms",
+      "Designed database structures and third-party integrations (Stripe, Square, ZOHO)",
+      "Mentored junior developers, ran code reviews and owned client requirements end to end",
     ],
   },
   {
@@ -114,13 +152,28 @@ export const experience = [
   },
 ];
 
+export const projects = [
+  { title: "File Management Portal", body: "Google Drive-like: encrypted storage for 1GB+ files, sharing, permissions, real-time search.", metric: "1GB+ files", tags: ["Laravel", "Security"] },
+  { title: "Multi-site CMS + HTML Games", body: "One backend serving many websites, with quizzes, leaderboards and analytics.", metric: "+35% delivery speed", tags: ["APIs", "Caching"] },
+  { title: "School & College Meetup Portal", body: "Video-calling platform with scheduling, class management and dashboards.", metric: "5,000+ users", tags: ["RTC", "APIs"] },
+  { title: "Talent & Learner Platform", body: "Courses, live training and secure RTC sessions with optimised signalling.", metric: "+40% stability", tags: ["WebRTC"] },
+  { title: "Eco Challenge & Rewards", body: "Gamified portal awarding points, badges and ranks for eco-friendly actions.", metric: "+60% engagement", tags: ["Gamification"] },
+  { title: "Employee Management System", body: "Attendance, leave, payroll, tasks and role-based access with automated reports.", metric: "−70% HR workload", tags: ["RBAC"] },
+  { title: "Stock Management", body: "Inventory movement, purchase/sales tracking and analytics with smart validations.", metric: "−85% mismatches", tags: ["Analytics"] },
+  { title: "Hotel Management System", body: "Bookings, check-in/out, billing, housekeeping and staff modules.", metric: "+45% efficiency", tags: ["Ops"] },
+  { title: "Nanny Booking System", body: "Booking, scheduling and caregiver management with automated payments.", metric: "Stripe + Square", tags: ["Payments"] },
+  { title: "ZOHO Inventory Sync", body: "Custom ZOHO APIs for product syncing and stock reconciliation.", metric: "ZOHO APIs", tags: ["Integration"] },
+  { title: "Volunteer Matching Portal", body: "Auto-matches volunteers to tasks by location and skills.", metric: "Auto-assign", tags: ["Matching"] },
+  { title: "Music App Backend", body: "Playlists, artists, subscriptions, payments and streaming APIs.", metric: "Streaming APIs", tags: ["Node.js"] },
+];
+
 export const skills = [
-  { group: "Languages", items: ["PHP", "JavaScript", "Node.js", "SQL", "C/C++"] },
-  { group: "Frameworks", items: ["Laravel", "CodeIgniter", "React"] },
   { group: "AI / LLM", items: ["Prompt engineering", "LLM integration", "Embeddings", "Semantic search", "AI-assisted dev"] },
-  { group: "Data", items: ["MySQL", "MongoDB", "Redis"] },
-  { group: "Platform", items: ["AWS SNS", "REST APIs", "Git"] },
-  { group: "Practice", items: ["System design", "Query tuning", "Code review", "Team leadership"] },
+  { group: "Languages", items: ["PHP", "JavaScript", "Node.js", "SQL", "C/C++"] },
+  { group: "Frameworks", items: ["Laravel", "CodeIgniter", "CakePHP", "React", "Vtiger CRM"] },
+  { group: "Data", items: ["MySQL", "MongoDB", "Redis", "MS SQL Server"] },
+  { group: "Integrations", items: ["Stripe", "Square", "Zoom API", "ZOHO", "Alleva", "AWS SNS"] },
+  { group: "Practice", items: ["System design", "REST APIs", "Query tuning", "Code review", "Agile", "Team leadership"] },
 ];
 
 export const writing = [
@@ -157,6 +210,6 @@ export const recommendations = [
 
 export const education = {
   school: "Kurukshetra University",
-  degree: "B.Tech, Computer & Information Sciences",
+  degree: "B.Tech, Computer Science",
   period: "2014 — 2018",
 };
