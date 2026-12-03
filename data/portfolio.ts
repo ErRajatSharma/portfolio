@@ -13,7 +13,7 @@ export const profile = {
   resumeUrl: "", // e.g. "/resume.pdf" (file public/ folder mein daalo)
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/rajat-sharma-23a83912b/" },
-    // { label: "GitHub", href: "https://github.com/your-handle" },
+    { label: "GitHub", href: "https://github.com/ErRajatSharma" },
   ],
 };
 
