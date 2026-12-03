@@ -1,6 +1,6 @@
 // Saara content yahin edit karo — page isi file se render hota hai.
 export const profile = {
-  name: "Rajat Sharma",
+  name: "Er. Rajat Sharma",
   firstName: "Rajat",
   role: "Backend Team Lead · AI Engineer",
   company: "uEngage",
@@ -8,7 +8,7 @@ export const profile = {
   status: "Open to opportunities",
   roles: ["Backend Team Lead", "AI & LLM Engineer", "System Designer", "API Architect"],
   intro:
-    "7+ years building ordering, payments, delivery and healthcare systems in PHP, Node.js and SQL — and now wiring LLMs, embeddings and prompt pipelines into the same production backends. I lead the team that keeps it all fast.",
+    "8+ years building ordering, payments, delivery and healthcare systems with Node.js, React, MongoDB and AWS — and now wiring LLMs, embeddings and prompt pipelines into the same production backends. I lead the team that keeps it all fast.",
   email: "rajatsharma012345@gmail.com",
   resumeUrl: "", // e.g. "/resume.pdf" (file public/ folder mein daalo)
   links: [
@@ -18,7 +18,7 @@ export const profile = {
 };
 
 export const stats = [
-  { value: "7+", label: "years shipping backends" },
+  { value: "8+", label: "years shipping backends" },
   { value: "1.75s → ~0", label: "serviceability API latency" },
   { value: "100+", label: "hospitals on products I built" },
   { value: "20+", label: "products & platforms shipped" },
@@ -167,13 +167,14 @@ export const projects = [
   { title: "Music App Backend", body: "Playlists, artists, subscriptions, payments and streaming APIs.", metric: "Streaming APIs", tags: ["Node.js"] },
 ];
 
+// tone: "ai" = blue, "core" = amber highlight, "muted" = dimmed.
 export const skills = [
-  { group: "AI / LLM", items: ["Prompt engineering", "LLM integration", "Embeddings", "Semantic search", "AI-assisted dev"] },
-  { group: "Languages", items: ["PHP", "JavaScript", "Node.js", "SQL", "C/C++"] },
-  { group: "Frameworks", items: ["Laravel", "CodeIgniter", "CakePHP", "React", "Vtiger CRM"] },
-  { group: "Data", items: ["MySQL", "MongoDB", "Redis", "MS SQL Server"] },
-  { group: "Integrations", items: ["Stripe", "Square", "Zoom API", "ZOHO", "Alleva", "AWS SNS"] },
-  { group: "Practice", items: ["System design", "REST APIs", "Query tuning", "Code review", "Agile", "Team leadership"] },
+  { group: "AI / LLM", tone: "ai", items: ["Prompt engineering", "LLM integration", "Embeddings", "Semantic search", "AI-assisted dev"] },
+  { group: "Core stack", tone: "core", items: ["React", "Next.js", "Node.js", "NestJS", "MongoDB", "AWS"] },
+  { group: "Data", tone: "", items: ["MongoDB", "MySQL", "Redis", "MS SQL Server"] },
+  { group: "Cloud & APIs", tone: "", items: ["AWS SNS", "REST APIs", "Stripe", "Square", "Zoom API", "ZOHO"] },
+  { group: "Practice", tone: "", items: ["System design", "Query tuning", "Code review", "Agile", "Team leadership"] },
+  { group: "Also worked with", tone: "muted", items: ["PHP", "Laravel", "CodeIgniter", "CakePHP", "Vtiger CRM", "jQuery", "C/C++"] },
 ];
 
 export const writing = [

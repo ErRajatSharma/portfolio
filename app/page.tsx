@@ -56,7 +56,7 @@ function Terminal() {
 }
 
 export default function Home() {
-  const marqueeItems = skills.flatMap((s) => s.items);
+  const marqueeItems = [...new Set(skills.filter((s) => s.tone !== "muted").flatMap((s) => s.items))];
 
   return (
     <div className="relative overflow-x-clip">
@@ -99,7 +99,7 @@ export default function Home() {
               <RoleTyper roles={profile.roles} />
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
-              {["Backend Lead @ uEngage", "AI / LLM Engineer", "7+ years"].map((b, i) => (
+              {["Backend Lead @ uEngage", "AI / LLM Engineer", "8+ years"].map((b, i) => (
                 <span key={b} className={`rounded-full border px-3 py-1 text-xs font-medium ${i === 1 ? "border-sky-400/40 bg-sky-400/10 text-sky-300" : "border-white/15 text-zinc-300"}`}>
                   {b}
                 </span>
@@ -243,7 +243,7 @@ export default function Home() {
         <section id="experience" className="scroll-mt-24 py-24">
           <Reveal>
             <Eyebrow n="05">Experience</Eyebrow>
-            <h2 className="mb-12 text-3xl font-bold tracking-tight text-white sm:text-4xl">7 years, junior dev to team lead</h2>
+            <h2 className="mb-12 text-3xl font-bold tracking-tight text-white sm:text-4xl">8+ years, junior dev to team lead</h2>
           </Reveal>
           <ol className="relative border-l border-white/10 pl-8">
             {experience.map((e, i) => (
@@ -310,13 +310,26 @@ export default function Home() {
           </Reveal>
           <div className="divide-y divide-white/5 rounded-2xl border border-white/10">
             {skills.map((s, i) => (
-              <Reveal key={s.group} delay={i * 50} className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center">
-                <span className={`w-36 shrink-0 font-mono text-sm ${s.group.startsWith("AI") ? "text-sky-300" : "text-zinc-500"}`}>
+              <Reveal key={s.group} delay={i * 50} className={`flex flex-col gap-3 p-5 sm:flex-row sm:items-center ${s.tone === "muted" ? "opacity-50" : ""}`}>
+                <span className={`w-36 shrink-0 font-mono text-sm ${s.tone === "ai" ? "text-sky-300" : s.tone === "core" ? "text-amber-400" : "text-zinc-500"}`}>
                   {s.group}
                 </span>
                 <div className="flex flex-wrap gap-2">
                   {s.items.map((t) => (
-                    <span key={t} className="rounded-full border border-white/10 px-3 py-1 text-sm text-zinc-300 transition hover:border-amber-400/50 hover:text-white">{t}</span>
+                    <span
+                      key={t}
+                      className={`rounded-full border px-3 py-1 text-sm transition ${
+                        s.tone === "core"
+                          ? "border-amber-400/40 bg-amber-400/10 font-medium text-amber-200"
+                          : s.tone === "ai"
+                          ? "border-sky-400/40 bg-sky-400/10 text-sky-200"
+                          : s.tone === "muted"
+                          ? "border-white/5 text-xs text-zinc-500"
+                          : "border-white/10 text-zinc-300 hover:border-amber-400/50 hover:text-white"
+                      }`}
+                    >
+                      {t}
+                    </span>
                   ))}
                 </div>
               </Reveal>
