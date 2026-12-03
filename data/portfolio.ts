@@ -167,13 +167,14 @@ export const projects = [
   { title: "Music App Backend", body: "Playlists, artists, subscriptions, payments and streaming APIs.", metric: "Streaming APIs", tags: ["Node.js"] },
 ];
 
-// tone: "ai" = blue, "core" = amber highlight, "muted" = dimmed.
+// tone: "ai" = blue, "core" = amber, "ops" = green, "muted" = dimmed.
 export const skills = [
   { group: "AI / LLM", tone: "ai", items: ["Prompt engineering", "LLM integration", "Embeddings", "Semantic search", "AI-assisted dev"] },
   { group: "Core stack", tone: "core", items: ["React", "Next.js", "Node.js", "NestJS", "MongoDB", "AWS"] },
-  { group: "Backend", tone: "", items: ["PHP", "Laravel", "CodeIgniter", "CakePHP", "Vtiger CRM"] },
+  { group: "Backend", tone: "", items: ["Node.js", "NestJS", "Express", "PHP", "Laravel", "CodeIgniter", "CakePHP", "Vtiger CRM"] },
+  { group: "DevOps & AWS", tone: "ops", items: ["EC2", "S3", "IAM", "CloudWatch", "SNS", "SQS", "Lambda", "RDS", "Route 53", "Linux", "Nginx", "Docker", "CI/CD", "Git / GitHub"] },
   { group: "Data", tone: "", items: ["MongoDB", "MySQL", "Redis", "MS SQL Server"] },
-  { group: "Cloud & APIs", tone: "", items: ["AWS SNS", "REST APIs", "Stripe", "Square", "Zoom API", "ZOHO"] },
+  { group: "APIs & Integrations", tone: "", items: ["REST APIs", "Stripe", "Square", "Zoom API", "ZOHO"] },
   { group: "Practice", tone: "", items: ["System design", "Query tuning", "Code review", "Agile", "Team leadership"] },
   { group: "Also worked with", tone: "muted", items: ["jQuery", "C/C++"] },
 ];

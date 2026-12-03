@@ -311,7 +311,7 @@ export default function Home() {
           <div className="divide-y divide-white/5 rounded-2xl border border-white/10">
             {skills.map((s, i) => (
               <Reveal key={s.group} delay={i * 50} className={`flex flex-col gap-3 p-5 sm:flex-row sm:items-center ${s.tone === "muted" ? "opacity-50" : ""}`}>
-                <span className={`w-36 shrink-0 font-mono text-sm ${s.tone === "ai" ? "text-sky-300" : s.tone === "core" ? "text-amber-400" : "text-zinc-500"}`}>
+                <span className={`w-36 shrink-0 font-mono text-sm ${s.tone === "ai" ? "text-sky-300" : s.tone === "core" ? "text-amber-400" : s.tone === "ops" ? "text-emerald-400" : "text-zinc-500"}`}>
                   {s.group}
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -323,6 +323,8 @@ export default function Home() {
                           ? "border-amber-400/40 bg-amber-400/10 font-medium text-amber-200"
                           : s.tone === "ai"
                           ? "border-sky-400/40 bg-sky-400/10 text-sky-200"
+                          : s.tone === "ops"
+                          ? "border-emerald-400/40 bg-emerald-400/10 text-emerald-200"
                           : s.tone === "muted"
                           ? "border-white/5 text-xs text-zinc-500"
                           : "border-white/10 text-zinc-300 hover:border-amber-400/50 hover:text-white"
