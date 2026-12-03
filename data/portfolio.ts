@@ -134,10 +134,11 @@ export const experience = [
   },
   {
     company: "Mind Roots",
-    role: "Senior Software Developer",
+    role: "Software Developer → Senior Software Developer",
     period: "Nov 2020 — Dec 2024",
     place: "Chandigarh",
     points: [
+      "Joined as Software Developer and was promoted to Senior Software Developer",
       "Shipped 15+ client products: file storage, video calling, gamified, HR, booking and CMS platforms",
       "Designed database structures and third-party integrations (Stripe, Square, ZOHO)",
       "Mentored junior developers, ran code reviews and owned client requirements end to end",
