@@ -8,7 +8,7 @@ export const profile = {
   status: "Open to opportunities",
   roles: ["Backend Team Lead", "AI & LLM Engineer", "System Designer", "API Architect"],
   intro:
-    "8+ years building ordering, payments, delivery and healthcare systems with Node.js, React, MongoDB and AWS — and now wiring LLMs, embeddings and prompt pipelines into the same production backends. I lead the team that keeps it all fast.",
+    "8+ years building ordering, payments, delivery and healthcare systems with Node.js, PHP/Laravel, React, MongoDB and AWS — and now wiring LLMs, embeddings and prompt pipelines into the same production backends. I lead the team that keeps it all fast.",
   email: "rajatsharma012345@gmail.com",
   resumeUrl: "", // e.g. "/resume.pdf" (file public/ folder mein daalo)
   links: [
@@ -171,10 +171,11 @@ export const projects = [
 export const skills = [
   { group: "AI / LLM", tone: "ai", items: ["Prompt engineering", "LLM integration", "Embeddings", "Semantic search", "AI-assisted dev"] },
   { group: "Core stack", tone: "core", items: ["React", "Next.js", "Node.js", "NestJS", "MongoDB", "AWS"] },
+  { group: "Backend", tone: "", items: ["PHP", "Laravel", "CodeIgniter", "CakePHP", "Vtiger CRM"] },
   { group: "Data", tone: "", items: ["MongoDB", "MySQL", "Redis", "MS SQL Server"] },
   { group: "Cloud & APIs", tone: "", items: ["AWS SNS", "REST APIs", "Stripe", "Square", "Zoom API", "ZOHO"] },
   { group: "Practice", tone: "", items: ["System design", "Query tuning", "Code review", "Agile", "Team leadership"] },
-  { group: "Also worked with", tone: "muted", items: ["PHP", "Laravel", "CodeIgniter", "CakePHP", "Vtiger CRM", "jQuery", "C/C++"] },
+  { group: "Also worked with", tone: "muted", items: ["jQuery", "C/C++"] },
 ];
 
 export const writing = [
