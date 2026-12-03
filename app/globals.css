@@ -2,5 +2,44 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: light dark; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background: #07090c; }
+body { background: #07090c; }
+::selection { background: #f59e0b; color: #07090c; }
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
+}
+
+.glow {
+  background: radial-gradient(600px circle at 20% 10%, rgba(245,158,11,0.18), transparent 60%),
+              radial-gradient(500px circle at 85% 30%, rgba(16,185,129,0.14), transparent 60%);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #fbbf24, #f97316 45%, #34d399);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes line-in { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+.term-line { opacity: 0; animation: line-in .4s ease-out forwards; }
+
+@keyframes bar { from { width: 100%; } to { width: 2%; } }
+.bar-shrink { width: 100%; animation: bar 1.6s cubic-bezier(.7,0,.2,1) 2.6s forwards; }
+
+@keyframes blink { 50% { opacity: 0; } }
+.cursor { animation: blink 1s steps(1) infinite; }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 35s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .term-line { opacity: 1; animation: none; }
+  .bar-shrink { animation: none; width: 2%; }
+  .marquee, .cursor { animation: none; }
+}
