@@ -9,11 +9,11 @@ export const profile = {
   headline: "I build backends that hold up on Friday night.",
   intro:
     "7+ years turning PHP, Node.js and SQL into ordering, payments and delivery systems that real customers depend on — now bringing LLMs into those products, and leading the team that keeps it all fast.",
-  email: "you@example.com", // TODO: apna email daalo
+  email: "rajatsharma012345@gmail.com",
   resumeUrl: "", // e.g. "/resume.pdf" (file public/ folder mein daalo)
   links: [
-    { label: "LinkedIn", href: "https://linkedin.com/in/your-handle" }, // TODO
-    { label: "GitHub", href: "https://github.com/your-handle" }, // TODO
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/rajat-sharma-23a83912b/" },
+    // { label: "GitHub", href: "https://github.com/your-handle" },
   ],
 };
 
