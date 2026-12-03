@@ -10,7 +10,7 @@ export const profile = {
   intro:
     "8+ years building ordering, payments, delivery and healthcare systems with Node.js, PHP/Laravel, React, MongoDB and AWS — and now wiring LLMs, embeddings and prompt pipelines into the same production backends. I lead the team that keeps it all fast.",
   email: "rajatsharma012345@gmail.com",
-  resumeUrl: "/Rajat_Sharma_Resume.pdf", // bina phone wala version
+  resumeUrl: "/Rajat_Sharma_Resume.pdf",
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/rajat-sharma-23a83912b/" },
     { label: "GitHub", href: "https://github.com/ErRajatSharma" },
